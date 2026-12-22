@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>辺取り散歩 — 一筆書きとグラフ理論の対戦ゲーム</title>
+  <meta name="description" content="一度通った辺には戻れないグラフ理論の対戦ゲーム。次数・奇点・二部グラフ・橋などを対局しながら学べます。 / A two-player graph theory trail game.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-group">
+        <h1 class="app-title">
+          <span class="title-star" aria-hidden="true">★</span>
+          <span data-i18n="brand.title">辺取り散歩</span>
+        </h1>
+        <p class="app-subtitle" data-i18n="brand.subtitle">一筆書きとグラフ理論の対戦ゲーム</p>
+      </div>
+      <div class="header-controls">
+        <nav class="mode-tabs" role="tablist" aria-label="モード切替" data-i18n-aria="nav.modeAria">
+          <button type="button" class="mode-tab is-active" data-mode="play" role="tab" aria-selected="true" data-i18n="nav.play">対局</button>
+          <button type="button" class="mode-tab" data-mode="puzzle" role="tab" aria-selected="false" data-i18n="nav.puzzle">詰めパズル</button>
+          <button type="button" class="mode-tab" data-mode="editor" role="tab" aria-selected="false" data-i18n="nav.editor">盤面をつくる</button>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="言語切替" data-i18n-aria="nav.langAria">
+          <button type="button" class="lang-btn is-active" data-lang="ja" aria-pressed="true">日本語</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="selector-strip" class="selector-strip" aria-label="盤面・パズル選択" data-i18n-aria="nav.selectorAria"></div>
+
+    <main class="workspace">
+      <section class="board-column" aria-label="盤面" data-i18n-aria="nav.boardAria">
+        <div class="stage-meta">
+          <div class="stage-heading">
+            <h2 id="stage-title" class="stage-title">例題の図</h2>
+            <span id="concept-badge" class="concept-badge">奇点と偶点</span>
+          </div>
+          <p id="stage-desc" class="stage-desc"></p>
+        </div>
+
+        <div id="status-bar" class="status-bar" aria-live="polite">
+          <div class="turn-indicator">
+            <span id="turn-dot" class="player-dot p1" aria-hidden="true"></span>
+            <span id="turn-text">先手の番です</span>
+          </div>
+          <div class="status-metrics">
+            <span class="metric-item"><span data-i18n="metric.moves">手数</span> <strong id="metric-moves">0</strong></span>
+            <span class="metric-item"><span data-i18n="metric.remaining">残りの辺</span> <strong id="metric-remaining">19</strong></span>
+            <span class="metric-item"><span data-i18n="metric.odds">奇点</span> <strong id="metric-odds">2</strong></span>
+          </div>
+        </div>
+
+        <div id="notice-banner" class="notice-banner is-hidden" role="status">
+          <span id="notice-text"></span>
+          <div id="notice-actions" class="notice-actions"></div>
+        </div>
+
+        <div id="editor-toolbar" class="editor-toolbar is-hidden">
+          <div class="editor-tools" role="group" aria-label="編集ツール" data-i18n-aria="editor.toolsAria">
+            <button type="button" class="editor-tool-btn is-active" data-tool="node" data-i18n="editor.toolNode">点を置く・動かす</button>
+            <button type="button" class="editor-tool-btn" data-tool="edge" data-i18n="editor.toolEdge">辺をつなぐ</button>
+            <button type="button" class="editor-tool-btn" data-tool="start" data-i18n="editor.toolStart">★ スタート</button>
+            <button type="button" class="editor-tool-btn" data-tool="delete" data-i18n="editor.toolDelete">削除</button>
+          </div>
+          <div class="editor-row">
+            <input type="text" id="editor-title-input" class="editor-title-input" maxlength="24" placeholder="盤面の名前（例：私のグラフ）" aria-label="盤面の名前" data-i18n-placeholder="editor.namePlaceholder" data-i18n-aria="editor.nameAria">
+            <label class="lens-left" style="font-size:0.8rem;color:var(--ink-muted);cursor:pointer;">
+              <input type="checkbox" id="editor-snap" checked>
+              <span data-i18n="editor.snap">格子に合わせる</span>
+            </label>
+          </div>
+          <div class="editor-row">
+            <div class="control-group">
+              <button type="button" class="btn btn-quiet" data-preset="empty" data-i18n="editor.presetEmpty">空白</button>
+              <button type="button" class="btn btn-quiet" data-preset="triangle" data-i18n="editor.presetTriangle">三角形</button>
+              <button type="button" class="btn btn-quiet" data-preset="grid" data-i18n="editor.presetGrid">四角格子</button>
+              <button type="button" class="btn btn-quiet" data-preset="rule" data-i18n="editor.presetRule">例題を読み込む</button>
+            </div>
+            <div class="control-group">
+              <button type="button" class="btn" id="btn-share-url" data-i18n="editor.shareUrl">共有URLをコピー</button>
+              <button type="button" class="btn btn-primary" id="btn-play-custom" data-i18n="editor.playCustom">この盤面で遊ぶ</button>
+            </div>
+          </div>
+          <div id="editor-feedback" class="inline-feedback" aria-live="polite"></div>
+        </div>
+
+        <div class="board-card">
+          <svg id="board-svg" class="board-svg" role="img" aria-label="グラフの盤面" data-i18n-aria="nav.svgAria"></svg>
+        </div>
+
+        <div class="board-legend">
+          <div class="legend-items">
+            <span class="legend-item"><span class="legend-swatch unused"></span><span data-i18n="legend.unused">未通行</span></span>
+            <span class="legend-item"><span class="legend-swatch p1"></span><span data-i18n="legend.p1">先手（1本印）</span></span>
+            <span class="legend-item"><span class="legend-swatch p2"></span><span data-i18n="legend.p2">後手（2本印）</span></span>
+            <span class="legend-item is-hidden" id="legend-odd"><span class="legend-ring"></span><span data-i18n="legend.deadEnd">行き止まり候補</span></span>
+            <span class="legend-item is-hidden" id="legend-bridge"><span class="legend-swatch bridge"></span><span data-i18n="legend.bridge">橋（戻れない辺）</span></span>
+          </div>
+          <span style="font-size:0.75rem;color:var(--ink-faint);" data-i18n="legend.hint">辺か隣の点をクリックして進めます</span>
+        </div>
+
+        <div id="control-bar" class="control-bar">
+          <div class="control-group">
+            <button type="button" class="btn" id="btn-undo" title="一手戻す (Z)" data-i18n="ctrl.undo" data-i18n-title="ctrl.undoTitle">一手戻す</button>
+            <button type="button" class="btn" id="btn-reset" title="はじめから (R)" data-i18n="ctrl.reset" data-i18n-title="ctrl.resetTitle">はじめから</button>
+            <button type="button" class="btn btn-quiet" id="btn-predict" data-i18n="ctrl.predict">行き止まりを予想</button>
+            <button type="button" class="btn btn-quiet is-hidden" id="btn-eval-toggle" data-i18n="ctrl.evalToggle">評価を表示</button>
+          </div>
+          <div class="control-group">
+            <button type="button" class="btn btn-quiet" id="btn-sound" aria-pressed="true">音：オン</button>
+          </div>
+        </div>
+
+        <div id="review-panel" class="review-panel is-hidden" aria-live="polite">
+          <div class="review-header">
+            <h3 id="review-title" class="review-title" data-i18n="review.heading">対局のふり返り</h3>
+            <span id="review-subtitle" class="review-subtitle"></span>
+          </div>
+          <div id="review-insights" class="review-insights"></div>
+          <div class="scrubber-row">
+            <button type="button" class="btn btn-quiet" id="btn-replay-prev" aria-label="一手前" data-i18n-aria="review.prevAria">◀</button>
+            <input type="range" id="replay-slider" min="0" max="0" value="0" aria-label="手順の再生位置" data-i18n-aria="review.sliderAria">
+            <button type="button" class="btn btn-quiet" id="btn-replay-next" aria-label="一手後" data-i18n-aria="review.nextAria">▶</button>
+            <span id="scrubber-label" class="scrubber-label">0 / 0</span>
+          </div>
+          <div id="move-log" class="move-log" aria-label="棋譜" data-i18n-aria="review.logAria"></div>
+          <div class="control-group" style="justify-content:flex-end;">
+            <button type="button" class="btn" id="btn-review-jump" data-i18n="review.jump">分岐点を見る</button>
+            <button type="button" class="btn" id="btn-review-retry" data-i18n="review.retry">もう一度遊ぶ</button>
+            <button type="button" class="btn btn-primary" id="btn-review-next" data-i18n="review.nextStage">次の盤面へ</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="設定と観察ツール" data-i18n-aria="nav.sideAria">
+        <div class="panel-card" id="card-settings">
+          <h3 class="panel-heading" data-i18n="settings.heading">対局の設定</h3>
+          <div class="field-row">
+            <span class="field-label" data-i18n="settings.opponent">対戦相手</span>
+            <div class="segmented" role="group" aria-label="対戦相手" data-i18n-aria="settings.opponent">
+              <button type="button" data-opponent="cpu" class="is-active" data-i18n="settings.cpu">コンピュータ</button>
+              <button type="button" data-opponent="human" data-i18n="settings.human">ふたりで</button>
+            </div>
+          </div>
+          <div class="field-row" id="row-cpu-side">
+            <span class="field-label" data-i18n="settings.side">あなたの番手</span>
+            <div class="segmented" role="group" aria-label="あなたの番手" data-i18n-aria="settings.side">
+              <button type="button" data-side="1" class="is-active" data-i18n="settings.sideP1">先手（赤茶）</button>
+              <button type="button" data-side="2" data-i18n="settings.sideP2">後手（青緑）</button>
+            </div>
+          </div>
+          <div class="field-row" id="row-cpu-diff">
+            <span class="field-label" data-i18n="settings.diff">コンピュータの強さ</span>
+            <div class="segmented" role="group" aria-label="コンピュータの強さ" data-i18n-aria="settings.diff">
+              <button type="button" data-diff="gentle" data-i18n="settings.diffGentle">初級</button>
+              <button type="button" data-diff="steady" class="is-active" data-i18n="settings.diffSteady">中級</button>
+              <button type="button" data-diff="exact" data-i18n="settings.diffExact">最強</button>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="rule-select" class="field-label" data-i18n="settings.rule">勝敗ルール</label>
+            <select id="rule-select" class="rule-select">
+              <option value="misere" data-i18n="settings.ruleMisere">行き止まりに入ったら負け（原図）</option>
+              <option value="normal" data-i18n="settings.ruleNormal">動けなくなったら負け</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-card" id="card-lenses">
+          <h3 class="panel-heading" data-i18n="lenses.heading">観察レンズ</h3>
+          <div class="lens-list">
+            <label class="lens-toggle">
+              <span class="lens-left">
+                <input type="checkbox" id="lens-degrees">
+                <span data-i18n="lenses.degrees">次数・奇点</span>
+              </span>
+              <span class="lens-note" data-i18n="lenses.degreesNote">残りの辺数</span>
+            </label>
+            <label class="lens-toggle">
+              <span class="lens-left">
+                <input type="checkbox" id="lens-deadend">
+                <span data-i18n="lenses.deadEnd">行き止まり候補</span>
+              </span>
+              <span class="lens-note" data-i18n="lenses.deadEndNote">パリティ</span>
+            </label>
+            <label class="lens-toggle">
+              <span class="lens-left">
+                <input type="checkbox" id="lens-bridges">
+                <span data-i18n="lenses.bridges">橋</span>
+              </span>
+              <span class="lens-note" data-i18n="lenses.bridgesNote">戻れない辺</span>
+            </label>
+            <label class="lens-toggle">
+              <span class="lens-left">
+                <input type="checkbox" id="lens-bipartite">
+                <span data-i18n="lenses.bipartite">二色（二部グラフ）</span>
+              </span>
+              <span class="lens-note" id="bipartite-status">確認</span>
+            </label>
+            <label class="lens-toggle">
+              <span class="lens-left">
+                <input type="checkbox" id="lens-movenum">
+                <span data-i18n="lenses.moveNumbers">手番の数字</span>
+              </span>
+              <span class="lens-note" data-i18n="lenses.moveNumbersNote">通った順</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-card" id="card-diagnostics">
+          <h3 class="panel-heading" data-i18n="diag.heading">盤面のようす</h3>
+          <div class="diag-grid">
+            <div class="diag-cell">
+              <span class="diag-label" data-i18n="diag.ve">点 / 辺</span>
+              <span class="diag-value" id="diag-ve">10 / 19</span>
+            </div>
+            <div class="diag-cell">
+              <span class="diag-label" data-i18n="diag.odds">奇点の数</span>
+              <span class="diag-value" id="diag-odds">2</span>
+            </div>
+            <div class="diag-cell">
+              <span class="diag-label" data-i18n="diag.bip">二部グラフ</span>
+              <span class="diag-value" id="diag-bip">いいえ</span>
+            </div>
+            <div class="diag-cell">
+              <span class="diag-label" data-i18n="diag.bridges">橋の本数</span>
+              <span class="diag-value" id="diag-bridges">0</span>
+            </div>
+            <div class="diag-cell" id="diag-solver-cell" style="grid-column:span 2;">
+              <span class="diag-label" id="diag-solver-label" data-i18n="diag.solverLabel">理論上の見通し</span>
+              <span class="diag-value" id="diag-solver">対局後に表示します</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" id="card-hints">
+          <h3 class="panel-heading" data-i18n="hints.heading">ヒントと数学</h3>
+          <div class="hint-buttons" role="group" aria-label="ヒントの段階" data-i18n-aria="hints.aria">
+            <button type="button" class="hint-btn" data-hint="0" data-i18n="hints.h1">ヒント1</button>
+            <button type="button" class="hint-btn" data-hint="1" data-i18n="hints.h2">ヒント2</button>
+            <button type="button" class="hint-btn" data-hint="2" data-i18n="hints.h3">数学のしくみ</button>
+          </div>
+          <div id="hint-body" class="hint-body">
+            行き詰まったときや、理由を確かめたいときに開いてみてください。
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="panel-heading" data-i18n="rules.heading">遊びかた</h3>
+          <ol class="rules-summary">
+            <li data-i18n="rules.r1">スタート（★）から、交代で辺に沿って駒を1本進めます。</li>
+            <li data-i18n="rules.r2">一度通った辺には印がつき、二度と通れません。</li>
+            <li data-i18n="rules.r3">行き止まりに入り込んだ人が負けです（設定で変更できます）。</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="subtle-footer">
+      <span data-i18n="footer.left">辺取り散歩 — グラフ理論の対戦ゲーム</span>
+      <span data-i18n="footer.right">キーボード：Z 一手戻す / R はじめから</span>
+    </footer>
+  </div>
+
+  <script defer src="js/stages.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/graph-math.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/board.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

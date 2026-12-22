@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img" aria-label="Original example graph with vertex degrees and degree parity schematic">
+  <defs>
+    <style>
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; font-size: 13px; font-weight: 600; fill: #2f2a24; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; font-size: 10.2px; fill: #696055; }
+      .deg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #2f2a24; text-anchor: middle; dominant-baseline: central; }
+      .deg-odd { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #8a4629; text-anchor: middle; dominant-baseline: central; }
+      .vlabel { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 500; fill: #696055; text-anchor: middle; stroke: #fcfaf5; stroke-width: 3; stroke-linejoin: round; paint-order: stroke fill; }
+      .edge { stroke: #5a7ea0; stroke-width: 2.2; stroke-linecap: round; }
+      .edge-p1 { stroke: #b95d3e; stroke-width: 3.4; stroke-linecap: round; }
+      .edge-p2 { stroke: #2f6d73; stroke-width: 3.4; stroke-linecap: round; }
+      .edge-unused { stroke: #8aa3ba; stroke-width: 2; stroke-dasharray: 4 3; stroke-linecap: round; }
+      .caption { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; fill: #696055; text-anchor: middle; }
+      .small-note { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; fill: #696055; }
+      .pill-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; font-weight: 600; fill: #8a4629; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <!-- Card background (readable in both light & dark GitHub themes) -->
+  <rect x="1" y="1" width="758" height="288" rx="14" fill="#fcfaf5" stroke="#d9cfbe" stroke-width="1.5"/>
+
+  <!-- Subtle drafting grid -->
+  <g opacity="0.28" stroke="#c8d5e1" stroke-width="0.7">
+    <line x1="398" y1="22" x2="398" y2="268"/>
+  </g>
+
+  <!-- LEFT PANEL: Original 10V, 19E Example Graph -->
+  <text x="200" y="30" class="title" text-anchor="middle">Original Example (10 vertices, 19 edges)</text>
+
+  <!-- Edges (19) -->
+  <!-- S(58,142), T1(152,66), M1(152,142), B1(152,218), T2(246,66), M2(246,142), B2(246,218), T3(340,66), M3(340,142), B3(340,218) -->
+  <g>
+    <line x1="58" y1="142" x2="152" y2="66" class="edge"/>
+    <line x1="58" y1="142" x2="152" y2="142" class="edge"/>
+    <line x1="58" y1="142" x2="152" y2="218" class="edge"/>
+    <line x1="152" y1="66" x2="152" y2="142" class="edge"/>
+    <line x1="152" y1="142" x2="152" y2="218" class="edge"/>
+
+    <line x1="152" y1="66" x2="246" y2="66" class="edge"/>
+    <line x1="152" y1="66" x2="246" y2="142" class="edge"/>
+    <line x1="152" y1="142" x2="246" y2="142" class="edge"/>
+    <line x1="152" y1="218" x2="246" y2="142" class="edge"/>
+    <line x1="152" y1="218" x2="246" y2="218" class="edge"/>
+
+    <line x1="246" y1="66" x2="246" y2="142" class="edge"/>
+    <line x1="246" y1="142" x2="246" y2="218" class="edge"/>
+
+    <line x1="246" y1="66" x2="340" y2="66" class="edge"/>
+    <line x1="246" y1="66" x2="340" y2="142" class="edge"/>
+    <line x1="246" y1="142" x2="340" y2="142" class="edge"/>
+    <line x1="246" y1="218" x2="340" y2="142" class="edge"/>
+    <line x1="246" y1="218" x2="340" y2="218" class="edge"/>
+
+    <line x1="340" y1="66" x2="340" y2="142" class="edge"/>
+    <line x1="340" y1="142" x2="340" y2="218" class="edge"/>
+  </g>
+
+  <!-- Odd-degree dotted halos (S and M3) -->
+  <circle cx="58" cy="142" r="19" fill="none" stroke="#b95d3e" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="340" cy="142" r="19" fill="none" stroke="#b95d3e" stroke-width="2" stroke-dasharray="3 3"/>
+
+  <!-- Nodes with degrees -->
+  <g>
+    <!-- S (3, odd) -->
+    <circle cx="58" cy="142" r="13" fill="#f9ece6" stroke="#b95d3e" stroke-width="2"/>
+    <text x="58" y="142" class="deg-odd">3</text>
+    <!-- Small star next to S -->
+    <polygon points="44,122 45.9,127.1 51.3,127.3 47.0,130.7 48.5,135.9 44,132.9 39.5,135.9 41.0,130.7 36.7,127.3 42.1,127.1" fill="#b95d3e" stroke="#fcfaf5" stroke-width="1"/>
+    <text x="58" y="173" class="vlabel">S</text>
+
+    <!-- T1 (4) -->
+    <circle cx="152" cy="66" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="152" y="66" class="deg">4</text>
+    <text x="152" y="46" class="vlabel">T1</text>
+
+    <!-- M1 (4) -->
+    <circle cx="152" cy="142" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="152" y="142" class="deg">4</text>
+    <text x="171" y="160" class="vlabel">M1</text>
+
+    <!-- B1 (4) -->
+    <circle cx="152" cy="218" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="152" y="218" class="deg">4</text>
+    <text x="152" y="241" class="vlabel">B1</text>
+
+    <!-- T2 (4) -->
+    <circle cx="246" cy="66" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="246" y="66" class="deg">4</text>
+    <text x="246" y="46" class="vlabel">T2</text>
+
+    <!-- M2 (6) -->
+    <circle cx="246" cy="142" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="246" y="142" class="deg">6</text>
+    <text x="265" y="160" class="vlabel">M2</text>
+
+    <!-- B2 (4) -->
+    <circle cx="246" cy="218" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="246" y="218" class="deg">4</text>
+    <text x="246" y="241" class="vlabel">B2</text>
+
+    <!-- T3 (2) -->
+    <circle cx="340" cy="66" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="340" y="66" class="deg">2</text>
+    <text x="340" y="46" class="vlabel">T3</text>
+
+    <!-- M3 (5, odd) -->
+    <circle cx="340" cy="142" r="13" fill="#f9ece6" stroke="#b95d3e" stroke-width="2"/>
+    <text x="340" y="142" class="deg-odd">5</text>
+    <text x="364" y="165" class="vlabel">M3</text>
+
+    <!-- B3 (2) -->
+    <circle cx="340" cy="218" r="12.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+    <text x="340" y="218" class="deg">2</text>
+    <text x="340" y="241" class="vlabel">B3</text>
+  </g>
+
+  <text x="200" y="268" class="caption">Only S (3) and M3 (5) are odd — so M3 is the only possible dead end</text>
+
+  <!-- RIGHT PANEL: Degree-Parity Schematic -->
+  <text x="578" y="30" class="title" text-anchor="middle">Why Parity Matters</text>
+
+  <!-- Box 1: Even vertex -->
+  <rect x="422" y="48" width="312" height="98" rx="10" fill="#f6f1e8" stroke="#e2d8c7" stroke-width="1"/>
+  <text x="438" y="68" class="title" style="font-size:12px;">Even vertex (e.g. degree 4)</text>
+
+  <!-- Incoming P1 edge (terracotta, 1 slash) -->
+  <line x1="454" y1="108" x2="538" y2="108" class="edge-p1"/>
+  <line x1="494" y1="101" x2="498" y2="115" stroke="#fcfaf5" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="494" y1="101" x2="498" y2="115" stroke="#b95d3e" stroke-width="2" stroke-linecap="round"/>
+  <!-- Outgoing P2 edge (teal, 2 slashes) -->
+  <line x1="538" y1="108" x2="622" y2="108" class="edge-p2"/>
+  <line x1="576" y1="101" x2="580" y2="115" stroke="#fcfaf5" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="576" y1="101" x2="580" y2="115" stroke="#2f6d73" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="583" y1="101" x2="587" y2="115" stroke="#fcfaf5" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="583" y1="101" x2="587" y2="115" stroke="#2f6d73" stroke-width="1.9" stroke-linecap="round"/>
+  <!-- Two remaining unused stubs -->
+  <line x1="538" y1="108" x2="516" y2="83" class="edge-unused"/>
+  <line x1="538" y1="108" x2="560" y2="83" class="edge-unused"/>
+
+  <circle cx="538" cy="108" r="14.5" fill="#fcfaf5" stroke="#5a7ea0" stroke-width="2"/>
+  <text x="538" y="108" class="deg" style="font-size:9.5px;">4→2</text>
+
+  <text x="638" y="103" class="small-note" style="font-weight:600;fill:#2f6d73;">Always an exit</text>
+  <text x="638" y="118" class="small-note">4 → 3 left → 2</text>
+  <text x="438" y="135" class="sub">Entering leaves an odd count (≥ 1), so an exit remains.</text>
+
+  <!-- Box 2: Odd vertex -->
+  <rect x="422" y="160" width="312" height="98" rx="10" fill="#f9efe9" stroke="#e5c8ba" stroke-width="1"/>
+  <text x="438" y="180" class="title" style="font-size:12px;fill:#8a4629;">Odd vertex (e.g. final edge 1)</text>
+
+  <!-- Incoming P1 edge (terracotta, 1 slash) -->
+  <line x1="454" y1="218" x2="538" y2="218" class="edge-p1"/>
+  <line x1="494" y1="211" x2="498" y2="225" stroke="#fcfaf5" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="494" y1="211" x2="498" y2="225" stroke="#b95d3e" stroke-width="2" stroke-linecap="round"/>
+
+  <circle cx="538" cy="218" r="19.5" fill="none" stroke="#b95d3e" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <circle cx="538" cy="218" r="14.5" fill="#f9ece6" stroke="#b95d3e" stroke-width="2"/>
+  <text x="538" y="218" class="deg-odd" style="font-size:9.5px;">1→0</text>
+
+  <rect x="574" y="207" width="66" height="20" rx="6" fill="#f2dfd6" stroke="#b95d3e" stroke-width="1"/>
+  <text x="607" y="217" class="pill-text">Dead end</text>
+  <text x="652" y="221" class="small-note" style="font-weight:600;fill:#8a4629;">0 left</text>
+  <text x="438" y="246" class="sub">After in-out pairs, 1 edge remains and traps the player.</text>
+
+  <!-- Footer legend inside right panel -->
+  <text x="578" y="274" class="caption">Player 1: 1 mark (terracotta) · Player 2: 2 marks (teal)</text>
+</svg>
